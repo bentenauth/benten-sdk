@@ -181,6 +181,22 @@ var result = await benten.RequestGenericNotificationApprovalAsync(new GenericNot
 
 ---
 
+### Handling the result
+
+Every request method returns a `BentenResult`. Go ahead only when `IsApproved` is true; treat everything else as not approved.
+
+| Property | Meaning |
+|---|---|
+| `IsApproved` | The user tapped Allow. | `IsDenied` | The user tapped 
+| Deny. | `IsTimedOut` | No answer in time (NoResponse; 60 seconds for a 
+| login). | `HasError` | Benten returned a status code (`BSCxxxx`), e.g. 
+| BSC4022 (no registered device for that phone number) or BSC4098 (test 
+| mode until your site is verified). `Response` holds the details. |
+
+Network and protocol failures throw `BentenException`; catch it separately and treat it as not approved. Status codes are listed in the [developer guide](https://www.bententechnologies.com/dev-guide.html).
+
+---
+
 ### `BentenResult` properties
 
 | Property | Description |
